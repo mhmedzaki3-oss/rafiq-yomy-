@@ -1,0 +1,398 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>رفيق اليوم | ابتكار محمد زكي ٢٠٢٦</title>
+
+    <!-- إعدادات PWA لتثبيت التطبيق بأيقونة على الموبايل -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رفيق اليوم">
+    <meta name="application-name" content="رفيق اليوم">
+    <link id="dynamic-favicon" rel="icon" type="image/png">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon">
+    <link id="dynamic-manifest" rel="manifest">
+
+    <!-- خطوط Cairo و Amiri من Google Fonts للوضوح والفخامة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        cornflower: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                        warmgold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        ivory: {
+                            50: '#fdfcf8',
+                            100: '#f8f6ef',
+                            200: '#efeadd',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات أساسية مضمونة حتى قبل أو مع تحميل Tailwind */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 100%;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f8f6ef;
+            color: #1e293b;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* خلفية عاجية دافئة مريحة للعين */
+        .bg-ivory-luxury {
+            background-color: #f8f6ef;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(217, 119, 6, 0.07) 0%, transparent 45%);
+        }
+
+        /* بطاقات أنيقة بإطار ذهبي وأزرق ملكي */
+        .luxury-card {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            box-shadow: 0 8px 25px -8px rgba(30, 58, 138, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .luxury-card:hover {
+            border-color: rgba(217, 119, 6, 0.55);
+            box-shadow: 0 12px 30px -8px rgba(30, 58, 138, 0.14);
+        }
+
+        /* تدرج الأزرق الزهري الملكي */
+        .bg-royal-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #1d4ed8 100%);
+        }
+
+        /* أزرار ذهبية دافئة */
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.38);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* شارة التوقيع الذهبية */
+        .creator-badge {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.35));
+            border: 1.5px solid #fbbf24;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #efeadd;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* بطاقات لعبة الذاكرة */
+        .memory-card-inner {
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-front, .memory-back {
+            backface-visibility: hidden;
+        }
+        .memory-back {
+            transform: rotateY(180deg);
+        }
+
+        /* موجات صوتية متحركة للموسيقى */
+        .eq-bar {
+            width: 3px;
+            background-color: #fbbf24;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eq 0.9s infinite ease-in-out alternate; }
+        .playing .eq-bar:nth-child(2) { animation: eq 0.6s infinite ease-in-out alternate 0.2s; }
+        .playing .eq-bar:nth-child(3) { animation: eq 1.1s infinite ease-in-out alternate 0.4s; }
+        .playing .eq-bar:nth-child(4) { animation: eq 0.7s infinite ease-in-out alternate 0.1s; }
+
+        @keyframes eq {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        /* نقاط التحميل */
+        .dot-flashing {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            border-radius: 5px;
+            background-color: #d97706;
+            animation: dot-flashing 1s infinite linear alternate;
+            animation-delay: 0.5s;
+        }
+        .dot-flashing::before, .dot-flashing::after {
+            content: "";
+            display: inline-block;
+            position: absolute;
+            top: 0;
+        }
+        .dot-flashing::before {
+            left: -14px;
+            width: 8px;
+            height: 8px;
+            border-radius: 5px;
+            background-color: #d97706;
+            animation: dot-flashing 1s infinite alternate;
+            animation-delay: 0s;
+        }
+        .dot-flashing::after {
+            left: 14px;
+            width: 8px;
+            height: 8px;
+            border-radius: 5px;
+            background-color: #d97706;
+            animation: dot-flashing 1s infinite alternate;
+            animation-delay: 1s;
+        }
+        @keyframes dot-flashing {
+            0% { background-color: #d97706; }
+            50%, 100% { background-color: rgba(217, 119, 6, 0.2); }
+        }
+    </style>
+</head>
+<body class="bg-ivory-luxury min-h-screen flex flex-col text-base md:text-lg selection:bg-warmgold-400 selection:text-cornflower-950">
+
+    <!-- إشعارات عائمة -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- الواجهة العلوية الرئيسية (Header & Hero Signature)         -->
+    <!-- ========================================================= -->
+    <header class="bg-royal-gradient text-white border-b-4 border-warmgold-400 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+                <!-- الشعار + اسم التطبيق + توقيع الابتكار -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-warmgold-300 via-warmgold-400 to-warmgold-600 flex items-center justify-center text-cornflower-950 shadow-lg border-2 border-white/40 shrink-0">
+                        <span class="font-serif text-3xl font-extrabold">ر</span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h1 class="text-2xl md:text-3xl font-extrabold tracking-wide text-white m-0">
+                                رفيق اليوم
+                            </h1>
+                            <!-- شارة التوقيع المطلوبة بوضوح وفخامة -->
+                            <span class="creator-badge px-3.5 py-1 rounded-full text-warmgold-200 font-bold text-xs md:text-sm flex items-center gap-1.5">
+                                <i data-lucide="award" class="w-4 h-4 text-warmgold-300"></i>
+                                <span>ابتكار / محمد زكي ٢٠٢٦</span>
+                            </span>
+                        </div>
+                        <p id="greeting-subtitle" class="text-sm text-cornflower-100 m-0">
+                            أهلاً بك يا أستاذ محمد، مجلسك الفكري الهادئ للخبرة والمعرفة والسكينة
+                        </p>
+                    </div>
+                </div>
+
+                <!-- شريط الأدوات: تثبيت الموبايل + مشغل موسيقى الفنادق + حجم الخط -->
+                <div class="flex flex-wrap items-center gap-2.5 md:gap-3">
+
+                    <!-- زر تثبيت التطبيق على الموبايل -->
+                    <button type="button" onclick="triggerInstallApp()" id="btn-install-app" class="px-3.5 py-2 rounded-xl bg-warmgold-500 hover:bg-warmgold-400 text-cornflower-950 font-extrabold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition cursor-pointer border-0">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        <span>تثبيت التطبيق على الموبايل</span>
+                    </button>
+
+                    <!-- مشغل موسيقى الفنادق الهادئة -->
+                    <div class="flex items-center gap-2 bg-cornflower-950/65 border border-warmgold-400/50 rounded-xl px-3 py-1.5 backdrop-blur-sm">
+                        <button type="button" onclick="toggleLoungeMusic()" id="btn-music-toggle" class="flex items-center gap-2 text-warmgold-300 hover:text-white font-bold text-xs md:text-sm transition cursor-pointer bg-transparent border-0" title="تشغيل أو إيقاف موسيقى الفنادق الهادئة">
+                            <i data-lucide="music" id="music-icon" class="w-4 h-4 text-warmgold-400"></i>
+                            <span id="music-label">موسيقى الفنادق</span>
+                            <!-- مؤشر موجات صوتية -->
+                            <div id="music-eq" class="flex items-end gap-0.5 h-4 mr-0.5">
+                                <span class="eq-bar h-1.5"></span>
+                                <span class="eq-bar h-2.5"></span>
+                                <span class="eq-bar h-1"></span>
+                                <span class="eq-bar h-2"></span>
+                            </div>
+                        </button>
+
+                        <select id="music-mode-select" onchange="changeMusicMode()" class="hidden sm:block bg-cornflower-900 text-cornflower-100 border border-warmgold-400/30 rounded-lg px-2 py-1 text-xs focus:outline-none">
+                            <option value="rhodes">بيانو ردهة الفندق</option>
+                            <option value="evening">أجواء مسائية دافئة</option>
+                        </select>
+
+                        <input type="range" id="music-volume" min="0" max="100" value="45" oninput="updateMusicVolume(this.value)" class="w-14 md:w-16 accent-warmgold-400 cursor-pointer" title="مستوى صوت الموسيقى">
+                    </div>
+
+                    <!-- أزرار تكبير/تصغير الخط -->
+                    <div class="flex items-center bg-cornflower-950/60 border border-warmgold-400/40 rounded-xl p-1" title="تعديل حجم الخط لراحة العين">
+                        <button type="button" onclick="changeFontSize(-1)" class="px-2 py-1 text-xs font-bold text-cornflower-100 hover:text-warmgold-300 rounded-lg transition bg-transparent border-0 cursor-pointer">أ-</button>
+                        <span class="text-warmgold-400/40">|</span>
+                        <button type="button" onclick="changeFontSize(1)" class="px-2 py-1 text-sm font-bold text-warmgold-300 hover:text-white rounded-lg transition bg-transparent border-0 cursor-pointer">أ+</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- شريط التاريخ والوقت السفلي داخل الهيدر -->
+            <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between text-xs text-cornflower-100 gap-2">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-warmgold-300"></i>
+                    <span id="live-date" class="font-semibold"></span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-warmgold-200 font-semibold">إصدار خاص — ابتكار / محمد زكي ٢٠٢٦</span>
+                    <span id="live-clock" class="font-mono bg-cornflower-950/50 px-2.5 py-0.5 rounded-md text-warmgold-300"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- شريط التنقل بين الأركان الخمسة                            -->
+    <!-- ========================================================= -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-warmgold-600/20 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-2 md:px-8">
+            <div class="flex overflow-x-auto no-scrollbar py-2.5 gap-2 md:justify-center">
+                <button type="button" onclick="switchTab('morning')" id="tab-morning" class="nav-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all bg-cornflower-900 text-white shadow-md border-0 cursor-pointer">
+                    <i data-lucide="sunrise" class="w-5 h-5 text-warmgold-400"></i>
+                    <span>مجلس الصباح والأفكار</span>
+                </button>
+                <button type="button" onclick="switchTab('dialogue')" id="tab-dialogue" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold whitespace-nowrap transition-all text-slate-700 hover:bg-cornflower-50 hover:text-cornflower-900 bg-transparent border-0 cursor-pointer">
+                    <i data-lucide="messages-square" class="w-5 h-5 text-warmgold-600"></i>
+                    <span>ركن الخبرة والحوار</span>
+                </button>
+                <button type="button" onclick="switchTab('mind')" id="tab-mind" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold whitespace-nowrap transition-all text-slate-700 hover:bg-cornflower-50 hover:text-cornflower-900 bg-transparent border-0 cursor-pointer">
+                    <i data-lucide="brain-circuit" class="w-5 h-5 text-warmgold-600"></i>
+                    <span>استراحة العقل</span>
+                </button>
+                <button type="button" onclick="switchTab('economy')" id="tab-economy" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold whitespace-nowrap transition-all text-slate-700 hover:bg-cornflower-50 hover:text-cornflower-900 bg-transparent border-0 cursor-pointer">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-warmgold-600"></i>
+                    <span>نبض الاقتصاد والفرص</span>
+                </button>
+                <button type="button" onclick="switchTab('calm')" id="tab-calm" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold whitespace-nowrap transition-all text-slate-700 hover:bg-cornflower-50 hover:text-cornflower-900 bg-transparent border-0 cursor-pointer">
+                    <i data-lucide="coffee" class="w-5 h-5 text-warmgold-600"></i>
+                    <span>مفكرة اليوم والهدوء</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- المحتوى الرئيسي                                           -->
+    <!-- ========================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8">
+
+        <!-- ========================================================= -->
+        <!-- الركن الأول: مجلس الصباح والأفكار                         -->
+        <!-- ========================================================= -->
+        <section id="section-morning" class="tab-section space-y-8">
+            <!-- شريط الحكمة الافتتاحية -->
+            <div class="luxury-card rounded-2xl p-6 md:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-r-4 border-r-warmgold-500 bg-gradient-to-l from-warmgold-50/70 to-white">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 text-warmgold-700 text-sm font-bold">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-warmgold-500"></i>
+                        <span>إشراقة اليوم</span>
+                    </div>
+                    <p class="font-serif text-xl md:text-2xl text-cornflower-950 leading-relaxed font-bold m-0">
+                        «الخبرة ليست ما يحدث للإنسان، بل ما يفعله الإنسان بما يحدث له؛ فالعقل الهادئ يرى الفرص حيث يرى الآخرون ضجيجاً.»
+                    </p>
+                </div>
+                <button type="button" onclick="refreshMorningBriefing()" id="btn-refresh-briefing" class="shrink-0 px-4 py-2.5 rounded-xl bg-cornflower-900 hover:bg-cornflower-800 text-white flex items-center gap-2 text-sm font-bold transition shadow border-0 cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-4 h-4 text-warmgold-400"></i>
+                    <span>تحديث الموجز بالذكاء الاصطناعي</span>
+                </button>
+            </div>
+
+            <!-- موجز الاقتصاد والتكنولوجيا -->
+            <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-xl md:text-2xl font-extrabold text-cornflower-900 flex items-center gap-2.5 m-0">
+                        <i data-lucide="newspaper" class="w-6 h-6 text-warmgold-600"></i>
+                        <span>ملخصات ذكية: الاقتصاد والتكنولوجيا والحكمة</span>
+                    </h2>
+                    <span class="text-xs text-cornflower-800 bg-cornflower-100 px-3 py-1 rounded-full font-bold">قراءة هادئة في ٣ دقائق</span>
+                </div>
+
+                <div id="morning-summaries-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- بطاقة 1 -->
+                    <article class="luxury-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <spa
